@@ -1,0 +1,33 @@
+{
+  "name": "emerald-stay-yield-simulator",
+  "version": "1.0.0",
+  "description": "Net Yield Return Simulator for Emerald Stay",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "real-estate",
+    "yield-calculator",
+    "rental-investment"
+  ],
+  "author": "Emerald Stay",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.9",
+    "mongoose": "^8.0.3",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.3.1",
+    "express-validator": "^7.0.1",
+    "ml-regression": "^6.1.0",
+    "csv-parser": "^3.0.0",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
+

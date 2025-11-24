@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <span class="brand-text">Emerald<span class="text-primary">Stay</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="/">Simulator</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://emeraldstay.com" target="_blank">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://emeraldstay.com/contact" target="_blank">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h1 class="display-4 fw-bold mb-3">Calculate Your <span class="text-primary">Rental Yield</span></h1>
+          <p class="lead text-muted mb-4">
+            Discover the potential return on your property investment with our advanced AI-powered simulator. 
+            Get instant calculations and data-driven predictions.
+          </p>
+          <div class="features-list">
+            <div class="feature-item">
+              <i class="fas fa-check-circle text-primary me-2"></i>
+              <span>Accurate 3-year projections</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-check-circle text-primary me-2"></i>
+              <span>AI-powered predictions</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-check-circle text-primary me-2"></i>
+              <span>Commission-based calculations</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-lg border-0">
+            <div class="card-body p-4 p-md-5">
+              <h3 class="card-title mb-4">Enter Your Property Details</h3>
+              
+              <% if (errors && errors.length > 0) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                  <i class="fas fa-exclamation-circle me-2"></i>
+                  <strong>Please correct the following errors:</strong>
+                  <ul class="mb-0 mt-2">
+                    <% errors.forEach(error => { %>
+                      <li><%= error.msg %></li>
+                    <% }); %>
+                  </ul>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              <% } %>
+
+              <form action="/simulate" method="POST" id="simulatorForm" novalidate>
+                <div class="mb-4">
+                  <label for="purchasePrice" class="form-label">
+                    <i class="fas fa-home text-primary me-2"></i>Purchase Price (€)
+                  </label>
+                  <input 
+                    type="number" 
+                    class="form-control form-control-lg" 
+                    id="purchasePrice" 
+                    name="purchasePrice"
+                    value="<%= formData ? formData.purchasePrice : '' %>"
+                    placeholder="e.g., 250000"
+                    min="1"
+                    step="1000"
+                    required>
+                  <div class="invalid-feedback">
+                    Please enter a valid purchase price.
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="monthlyRent" class="form-label">
+                    <i class="fas fa-coins text-primary me-2"></i>Monthly Rent (€)
+                  </label>
+                  <input 
+                    type="number" 
+                    class="form-control form-control-lg" 
+                    id="monthlyRent" 
+                    name="monthlyRent"
+                    value="<%= formData ? formData.monthlyRent : '' %>"
+                    placeholder="e.g., 1500"
+                    min="1"
+                    step="10"
+                    required>
+                  <div class="invalid-feedback">
+                    Please enter a valid monthly rent amount.
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="annualRentalFee" class="form-label">
+                    <i class="fas fa-file-invoice-dollar text-primary me-2"></i>Annual Rental Fee (€)
+                  </label>
+                  <input 
+                    type="number" 
+                    class="form-control form-control-lg" 
+                    id="annualRentalFee" 
+                    name="annualRentalFee"
+                    value="<%= formData ? formData.annualRentalFee : '' %>"
+                    placeholder="e.g., 500"
+                    min="0"
+                    step="10"
+                    required>
+                  <div class="invalid-feedback">
+                    Please enter a valid annual rental fee.
+                  </div>
+                  <small class="form-text text-muted">
+                    This includes property taxes, insurance, and other fixed annual costs.
+                  </small>
+                </div>
+
+                <div class="mb-4">
+                  <label for="email" class="form-label">
+                    <i class="fas fa-envelope text-primary me-2"></i>Email Address
+                  </label>
+                  <input 
+                    type="email" 
+                    class="form-control form-control-lg" 
+                    id="email" 
+                    name="email"
+                    value="<%= formData ? formData.email : '' %>"
+                    placeholder="your@email.com"
+                    required>
+                  <div class="invalid-feedback">
+                    Please enter a valid email address.
+                  </div>
+                  <small class="form-text text-muted">
+                    We'll send your simulation results to this email.
+                  </small>
+                </div>
+
+                <div class="info-box mb-4">
+                  <i class="fas fa-info-circle text-primary me-2"></i>
+                  <small>
+                    <strong>Commission Structure:</strong> 30% (Year 1), 25% (Year 2), 20% (Year 3+)
+                  </small>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                  <i class="fas fa-calculator me-2"></i>Calculate My Returns
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section py-5 bg-light">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+            <h4>Accurate Projections</h4>
+            <p class="text-muted">Get detailed 3-year net income and yield calculations based on industry standards.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+            <h4>AI Predictions</h4>
+            <p class="text-muted">Our machine learning model provides data-driven insights for better decision making.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+            <h4>Secure & Private</h4>
+            <p class="text-muted">Your data is encrypted and stored securely. We respect your privacy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer py-4 bg-dark text-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5 class="text-primary">Emerald<span class="text-white">Stay</span></h5>
+          <p class="small">Your trusted partner in rental property investments</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="social-links mb-2">
+            <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-linkedin"></i></a>
+          </div>
+          <p class="small mb-0">&copy; <%= new Date().getFullYear() %> Emerald Stay. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="/js/main.js"></script>
+</body>
+</html>
+

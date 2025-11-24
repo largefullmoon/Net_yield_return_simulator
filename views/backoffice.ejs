@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/backoffice?password=<%= filters.password || '' %>">
+        <i class="fas fa-shield-alt me-2"></i>
+        <span class="brand-text">Emerald<span class="text-primary">Stay</span> Back Office</span>
+      </a>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/">
+          <i class="fas fa-home me-1"></i>Frontend
+        </a>
+        <a class="nav-link" href="/backoffice/login">
+          <i class="fas fa-sign-out-alt me-1"></i>Logout
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container-fluid py-4">
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card shadow border-0 border-start border-primary border-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Simulations</div>
+                <div class="h5 mb-0 font-weight-bold"><%= statistics.totalSimulations %></div>
+              </div>
+              <div class="text-primary">
+                <i class="fas fa-calculator fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card shadow border-0 border-start border-success border-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Unique Users</div>
+                <div class="h5 mb-0 font-weight-bold"><%= statistics.uniqueUsers %></div>
+              </div>
+              <div class="text-success">
+                <i class="fas fa-users fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card shadow border-0 border-start border-info border-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Avg Purchase Price</div>
+                <div class="h5 mb-0 font-weight-bold">€<%= (statistics.avgPurchasePrice || 0).toLocaleString('en-US', {maximumFractionDigits: 0}) %></div>
+              </div>
+              <div class="text-info">
+                <i class="fas fa-home fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card shadow border-0 border-start border-warning border-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Avg Yield</div>
+                <div class="h5 mb-0 font-weight-bold"><%= (statistics.avgYield || 0).toFixed(2) %>%</div>
+              </div>
+              <div class="text-warning">
+                <i class="fas fa-chart-line fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters and Search -->
+    <div class="card shadow mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filters & Search</h5>
+      </div>
+      <div class="card-body">
+        <form action="/backoffice" method="GET" class="row g-3">
+          <input type="hidden" name="password" value="<%= filters.password || '' %>">
+          
+          <div class="col-md-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="text" class="form-control" id="email" name="email" 
+                   value="<%= filters.email || '' %>" placeholder="Search by email">
+          </div>
+
+          <div class="col-md-3">
+            <label for="dateFrom" class="form-label">Date From</label>
+            <input type="date" class="form-control" id="dateFrom" name="dateFrom" 
+                   value="<%= filters.dateFrom || '' %>">
+          </div>
+
+          <div class="col-md-3">
+            <label for="dateTo" class="form-label">Date To</label>
+            <input type="date" class="form-control" id="dateTo" name="dateTo" 
+                   value="<%= filters.dateTo || '' %>">
+          </div>
+
+          <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary me-2">
+              <i class="fas fa-search me-1"></i>Search
+            </button>
+            <a href="/backoffice?password=<%= filters.password || '' %>" class="btn btn-secondary">
+              <i class="fas fa-redo me-1"></i>Reset
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Simulations Table -->
+    <div class="card shadow mb-4">
+      <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-list me-2"></i>All Simulations</h5>
+        <a href="/backoffice/export?password=<%= filters.password || '' %><%= filters.dateFrom ? '&dateFrom=' + filters.dateFrom : '' %><%= filters.dateTo ? '&dateTo=' + filters.dateTo : '' %>" 
+           class="btn btn-sm btn-success">
+          <i class="fas fa-download me-1"></i>Export JSON
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover table-striped">
+            <thead class="table-dark">
+              <tr>
+                <th>Date</th>
+                <th>Email</th>
+                <th>Purchase Price</th>
+                <th>Monthly Rent</th>
+                <th>Avg Yield</th>
+                <th>3-Year ROI</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (simulations.length === 0) { %>
+                <tr>
+                  <td colspan="7" class="text-center text-muted py-4">
+                    <i class="fas fa-inbox fa-3x mb-3 d-block"></i>
+                    No simulations found
+                  </td>
+                </tr>
+              <% } else { %>
+                <% simulations.forEach(sim => { %>
+                  <tr>
+                    <td>
+                      <small><%= new Date(sim.createdAt).toLocaleDateString() %><br>
+                      <%= new Date(sim.createdAt).toLocaleTimeString() %></small>
+                    </td>
+                    <td><%= sim.email %></td>
+                    <td>€<%= sim.purchasePrice.toLocaleString() %></td>
+                    <td>€<%= sim.monthlyRent.toLocaleString() %></td>
+                    <td>
+                      <span class="badge bg-success">
+                        <%= sim.calculations.threeYearSummary.averageYield.toFixed(2) %>%
+                      </span>
+                    </td>
+                    <td>
+                      <span class="badge bg-info">
+                        <%= sim.calculations.threeYearSummary.roi.toFixed(2) %>%
+                      </span>
+                    </td>
+                    <td>
+                      <a href="/backoffice/simulation/<%= sim._id %>?password=<%= filters.password || '' %>" 
+                         class="btn btn-sm btn-primary" title="View Details">
+                        <i class="fas fa-eye"></i>
+                      </a>
+                      <button onclick="deleteSimulation('<%= sim._id %>')" 
+                              class="btn btn-sm btn-danger" title="Delete">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                <% }); %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <% if (totalPages > 1) { %>
+          <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+              <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+                <a class="page-link" href="?page=<%= currentPage - 1 %>&password=<%= filters.password || '' %>">Previous</a>
+              </li>
+              
+              <% for (let i = 1; i <= Math.min(totalPages, 10); i++) { %>
+                <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+                  <a class="page-link" href="?page=<%= i %>&password=<%= filters.password || '' %>"><%= i %></a>
+                </li>
+              <% } %>
+              
+              <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+                <a class="page-link" href="?page=<%= currentPage + 1 %>&password=<%= filters.password || '' %>">Next</a>
+              </li>
+            </ul>
+          </nav>
+        <% } %>
+
+        <p class="text-center text-muted">
+          Showing <%= simulations.length %> of <%= totalCount %> simulations
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirm Delete</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          Are you sure you want to delete this simulation?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDelete">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    let deleteId = null;
+    const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+
+    function deleteSimulation(id) {
+      deleteId = id;
+      deleteModal.show();
+    }
+
+    document.getElementById('confirmDelete').addEventListener('click', async () => {
+      if (!deleteId) return;
+
+      try {
+        const response = await fetch(`/backoffice/simulation/${deleteId}?password=<%= filters.password || '' %>`, {
+          method: 'DELETE'
+        });
+
+        if (response.ok) {
+          location.reload();
+        } else {
+          alert('Failed to delete simulation');
+        }
+      } catch (error) {
+        alert('Error deleting simulation');
+      }
+
+      deleteModal.hide();
+    });
+  </script>
+</body>
+</html>
+
